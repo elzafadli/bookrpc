@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package grpc;
 
-option go_package = "bookrpc/pb";
+option go_package = "github.com/elzafadli/bookrpc/pb";
 
 import "google/protobuf/timestamp.proto";
 

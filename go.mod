@@ -1,4 +1,4 @@
-module bookrpc
+module github.com/elzafadli/bookrpc
 
 go 1.25.5
 

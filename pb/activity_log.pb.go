@@ -845,8 +845,7 @@ const file_activity_log_proto_rawDesc = "" +
 	"\x06Update\x12\x1e.grpc.UpdateActivityLogRequest\x1a\x1f.grpc.UpdateActivityLogResponse\x12I\n" +
 	"\x06Delete\x12\x1e.grpc.DeleteActivityLogRequest\x1a\x1f.grpc.DeleteActivityLogResponse\x12C\n" +
 	"\x06Detail\x12\x1b.grpc.GetActivityLogRequest\x1a\x1c.grpc.GetActivityLogResponse\x12C\n" +
-	"\x04List\x12\x1c.grpc.ListActivityLogRequest\x1a\x1d.grpc.ListActivityLogResponseB\fZ\n" +
-	"bookrpc/pbb\x06proto3"
+	"\x04List\x12\x1c.grpc.ListActivityLogRequest\x1a\x1d.grpc.ListActivityLogResponseB!Z\x1fgithub.com/elzafadli/bookrpc/pbb\x06proto3"
 
 var (
 	file_activity_log_proto_rawDescOnce sync.Once
