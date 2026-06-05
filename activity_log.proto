@@ -1,0 +1,91 @@
+syntax = "proto3";
+
+package grpc;
+
+option go_package = "bookrpc/pb";
+
+import "google/protobuf/timestamp.proto";
+
+message ActivityLog {
+  string id = 1;
+  string object_name = 2;
+  string record_id = 3;
+  string action = 4;
+  string changed_by = 5;
+  string request = 6;  // JSON string
+  string response = 7; // JSON string
+  google.protobuf.Timestamp change_stamp = 8;
+}
+
+message CreateActivityLogRequest {
+  string object_name = 1;
+  string record_id = 2;
+  string action = 3;
+  string changed_by = 4;
+  string request = 5;  // JSON string
+  string response = 6; // JSON string
+}
+
+message CreateActivityLogResponse {
+  ActivityLog activity_log = 1;
+}
+
+message UpdateActivityLogRequest {
+  string id = 1;
+  string object_name = 2;
+  string record_id = 3;
+  string action = 4;
+  string changed_by = 5;
+  string request = 6;  // JSON string
+  string response = 7; // JSON string
+}
+
+message UpdateActivityLogResponse {
+  ActivityLog activity_log = 1;
+}
+
+message DeleteActivityLogRequest {
+  string id = 1;
+}
+
+message DeleteActivityLogResponse {
+  string message = 1;
+}
+
+message GetActivityLogRequest {
+  string id = 1;
+}
+
+message GetActivityLogResponse {
+  ActivityLog activity_log = 1;
+}
+
+message ListActivityLogRequest {
+  int32 page = 1;
+  int32 limit = 2;
+  string object_name = 3;
+  string record_id = 4;
+  string action = 5;
+  string changed_by = 6;
+}
+
+message ListActivityLogMetadata {
+  uint64 total = 1;
+  int32 limit = 2;
+  int32 offset = 3;
+  int32 current_page = 4;
+  int32 total_pages = 5;
+}
+
+message ListActivityLogResponse {
+  repeated ActivityLog activity_logs = 1;
+  ListActivityLogMetadata metadata = 2;
+}
+
+service ActivityLogService {
+  rpc Create(CreateActivityLogRequest) returns (CreateActivityLogResponse);
+  rpc Update(UpdateActivityLogRequest) returns (UpdateActivityLogResponse);
+  rpc Delete(DeleteActivityLogRequest) returns (DeleteActivityLogResponse);
+  rpc Detail(GetActivityLogRequest) returns (GetActivityLogResponse);
+  rpc List(ListActivityLogRequest) returns (ListActivityLogResponse);
+}
